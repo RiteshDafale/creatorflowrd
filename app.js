@@ -105,7 +105,8 @@ function mapElements() {
     roadmapGrid: document.getElementById("roadmapGrid"),
     roadmapModalGrid: document.getElementById("roadmapModalGrid"),
     adminPanel: document.getElementById("adminPanel"),
-    adminOutput: document.getElementById("adminOutput"),
+    adminUsersOutput: document.getElementById("adminUsersOutput"),
+    adminLoginsOutput: document.getElementById("adminLoginsOutput"),
     goFirstStepButton: document.getElementById("goFirstStepButton"),
     progressPercent: document.getElementById("progressPercent"),
     progressRing: document.getElementById("progressRing"),
@@ -998,20 +999,33 @@ function renderAdminPanel() {
     return;
   }
 
-  api("/admin/users")
-    .then((data) => {
-      elements.adminOutput.innerHTML = data.users.map((user) => `
+  Promise.all([api("/admin/users"), api("/admin/login-events")])
+    .then(([usersData, loginEventsData]) => {
+      elements.adminUsersOutput.innerHTML = usersData.users.length ? usersData.users.map((user) => `
         <div class="admin-user-card">
           <div class="admin-user-meta">
+            <span class="admin-kicker">User ID</span>
+            <code class="admin-code">${escapeHtml(user.id)}</code>
             <strong>${escapeHtml(user.name)}</strong>
             <span>${escapeHtml(user.email)}</span>
-            <span>Last login: ${escapeHtml(user.lastLoginAt || "Never")}</span>
+            <span>Created: ${escapeHtml(user.created_at || "Unknown")}</span>
+            <span>Last login: ${escapeHtml(user.last_login_at || "Never")}</span>
           </div>
           ${user.email === "admin@creatorflowrd.local" ? '<span class="status-badge">Protected admin</span>' : `<button class="ghost-button compact-button danger-button" data-delete-user="${escapeHtml(user.id)}" type="button">Delete user</button>`}
         </div>
-      `).join("");
+      `).join("") : `<div class="inline-message">No accounts found.</div>`;
 
-      elements.adminOutput.querySelectorAll("[data-delete-user]").forEach((button) => {
+      elements.adminLoginsOutput.innerHTML = loginEventsData.login_events.length ? loginEventsData.login_events.map((event) => `
+        <div class="admin-login-card">
+          <span class="admin-kicker">Login time</span>
+          <strong>${escapeHtml(event.time)}</strong>
+          <span>${escapeHtml(event.name)}</span>
+          <span>${escapeHtml(event.email)}</span>
+          <code class="admin-code">${escapeHtml(event.user_id)}</code>
+        </div>
+      `).join("") : `<div class="inline-message">No login events recorded yet.</div>`;
+
+      elements.adminUsersOutput.querySelectorAll("[data-delete-user]").forEach((button) => {
         button.addEventListener("click", async () => {
           await api(`/admin/users/${button.dataset.deleteUser}`, { method: "DELETE" });
           showToast("User deleted.");
@@ -1020,7 +1034,8 @@ function renderAdminPanel() {
       });
     })
     .catch(() => {
-      elements.adminOutput.innerHTML = `<div class="inline-message">Admin data could not be loaded.</div>`;
+      elements.adminUsersOutput.innerHTML = `<div class="inline-message">Admin account data could not be loaded.</div>`;
+      elements.adminLoginsOutput.innerHTML = `<div class="inline-message">Login history could not be loaded.</div>`;
     });
 }
 
