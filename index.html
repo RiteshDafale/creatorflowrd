@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreatorFlowRD</title>
+  <meta name="theme-color" content="#db6b2e">
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="%23db6b2e"/><text x="50%" y="55%" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="white">CF</text></svg>'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <section class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div class="auth-topbar">
+        <div>
+          <p class="eyebrow">CreatorFlowRD Access</p>
+          <h2 id="authTitle">Login to CreatorFlowRD</h2>
+        </div>
+        <button class="ghost-button compact-button" id="authThemeToggleButton" type="button">
+          <span id="authThemeIcon">🌙</span>
+          <span id="authThemeLabel">Dark mode</span>
+        </button>
+      </div>
+      <p id="authSubtitle">Use your saved account to open your dashboard.</p>
+      <form id="authForm" class="auth-form" novalidate>
+        <label class="field" id="authNameField">
+          <span>Name</span>
+          <input id="authName" type="text" placeholder="Your name">
+          <small class="field-error" id="authNameError"></small>
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input id="authEmail" type="email" placeholder="you@example.com" required>
+          <small class="field-error" id="authEmailError"></small>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="authPassword" type="password" placeholder="At least 6 characters" required>
+          <small class="field-error" id="authPasswordError"></small>
+        </label>
+        <button class="primary-button" id="authSubmit" type="submit">Login</button>
+      </form>
+      <button class="ghost-button auth-switch" id="authSwitchButton" type="button">Need an account? Sign up</button>
+      <p class="auth-message" id="authMessage"></p>
+      <div class="auth-helper">
+        <span>Admin demo: <code>admin@creatorflowrd.local</code> / <code>admin123</code></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="roadmap-modal" id="roadmapModal" hidden>
+    <div class="roadmap-modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">30-Day Roadmap</p>
+          <h2>Consistency over perfection</h2>
+        </div>
+        <button class="ghost-button compact-button" id="closeRoadmapModalButton" type="button">Close</button>
+      </div>
+      <div class="roadmap-grid" id="roadmapModalGrid"></div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <div class="brand-mark">CF</div>
+          <div>
+            <p class="eyebrow">CreatorFlowRD</p>
+            <h1>From zero ideas to consistent growth.</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button compact-button" id="themeToggleButton" type="button">
+            <span id="themeToggleIcon">🌙</span>
+            <span id="themeToggleLabel">Switch to dark mode</span>
+          </button>
+          <span class="status-badge" id="storageBadge">API connected</span>
+          <span class="status-badge" id="currentUserName">Guest</span>
+          <button class="ghost-button compact-button" id="logoutButton" type="button">Logout</button>
+          <button class="ghost-button compact-button" id="resetAppButton" type="button">Reset Demo</button>
+        </div>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Instagram growth system for overwhelmed beginners</p>
+          <p class="hero-description">
+            CreatorFlowRD removes the two reasons new creators stall out: not knowing what to post and burning out on the work it takes to publish.
+          </p>
+          <div class="hero-insights">
+            <div class="insight-pill">Pick one clear niche</div>
+            <div class="insight-pill">Create 3 ideas fast</div>
+            <div class="insight-pill">Track your publishing progress</div>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-button" id="startWizardButton" type="button">Start step by step</button>
+            <button class="secondary-button" id="openRoadmapButton" type="button">Open roadmap</button>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="hero-panel-top">
+            <div>
+              <p class="panel-label">Momentum Snapshot</p>
+              <h3>Your guided workflow</h3>
+            </div>
+            <div class="progress-ring" id="progressRing">
+              <span id="progressPercent">0%</span>
+            </div>
+          </div>
+          <div class="signal-stack">
+            <div class="signal-card">
+              <span class="signal-value" id="selectedNicheLabel">No niche chosen</span>
+              <span class="signal-caption">Current niche</span>
+            </div>
+            <div class="signal-card">
+              <span class="signal-value" id="daily3Count">0 ideas</span>
+              <span class="signal-caption">Daily 3 count</span>
+            </div>
+            <div class="signal-card">
+              <span class="signal-value" id="microWinHeadline">No micro-win yet</span>
+              <span class="signal-caption" id="microWinTimestamp">Start by choosing your path</span>
+            </div>
+          </div>
+          <div class="progress-checklist" id="progressChecklist"></div>
+        </aside>
+      </section>
+    </header>
+
+    <section class="admin-panel module-card" id="adminPanel" hidden>
+      <div class="module-heading">
+        <div>
+          <p class="section-label">Admin Panel</p>
+          <h2>User logins and account control</h2>
+          <p>See who logged in, when they logged in, and remove accounts if needed.</p>
+        </div>
+      </div>
+      <div class="admin-output" id="adminOutput"></div>
+    </section>
+
+    <section class="step-shell module-card">
+      <div class="module-heading">
+        <div>
+          <p class="section-label">Simple Dashboard</p>
+          <h2>One step at a time</h2>
+          <p>Finish one thing, then move to the next. No clutter.</p>
+        </div>
+        <button class="ghost-button compact-button" id="goFirstStepButton" type="button">Go to first step</button>
+      </div>
+      <div class="step-indicator" id="stepIndicator"></div>
+    </section>
+
+    <main class="main-layout">
+      <div class="content">
+        <section class="module-card wizard-step" id="step-start" data-step="0">
+          <div class="module-heading">
+            <div>
+              <p class="section-label">Step 1</p>
+              <h2>Have you already chosen your niche?</h2>
+              <p>Pick the path that matches where you are right now.</p>
+            </div>
+          </div>
+          <div class="results-grid">
+            <article class="result-card">
+              <h3>No, I need help choosing</h3>
+              <p>Start with niche questions and let the app suggest a clear direction.</p>
+              <div class="action-row">
+                <button class="primary-button" id="startFromNicheButton" type="button">Help me choose</button>
+              </div>
+            </article>
+            <article class="result-card">
+              <h3>Yes, I already know my niche</h3>
+              <p>Enter your niche, get a quick recommendation, and tighten it if needed before Daily 3.</p>
+              <div class="action-row">
+                <button class="secondary-button" id="skipToIdeasButton" type="button">Enter my niche</button>
+              </div>
+            </article>
+          </div>
+          <section class="manual-niche-card" id="manualNicheCard" hidden>
+            <div class="module-heading manual-niche-heading">
+              <div>
+                <p class="section-label">Manual niche</p>
+                <h3>Use the niche you already have</h3>
+                <p>We will quickly tell you if it is clear enough for content ideas or if it needs a small adjustment.</p>
+              </div>
+            </div>
+            <div class="manual-niche-grid">
+              <label class="field">
+                <span>Your niche</span>
+                <input id="manualNicheInput" type="text" placeholder="Example: Meal prep for busy shift workers">
+              </label>
+              <div class="result-card manual-niche-feedback">
+                <div class="manual-niche-status" id="manualNicheStatus">Add your niche to get a recommendation.</div>
+                <p id="manualNicheRecommendation">A clear niche usually says what you help with and who it is for.</p>
+                <p class="manual-niche-suggestion" id="manualNicheSuggestion" hidden></p>
+              </div>
+            </div>
+            <div class="manual-followups" id="manualNicheFollowups" hidden>
+              <label class="field" id="manualNicheAudienceField" hidden>
+                <span id="manualNicheAudiencePrompt">Who is this niche for?</span>
+                <input id="manualNicheAudienceInput" type="text" placeholder="Example: Busy shift workers">
+              </label>
+              <label class="field" id="manualNicheOutcomeField" hidden>
+                <span id="manualNicheOutcomePrompt">What result or problem do you help with?</span>
+                <input id="manualNicheOutcomeInput" type="text" placeholder="Example: Eat better during long shifts">
+              </label>
+            </div>
+            <div class="step-footer">
+              <button class="ghost-button compact-button" id="manualNicheBackButton" type="button">Back</button>
+              <button class="primary-button" id="manualNicheUseButton" type="button">Use this niche</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="module-card wizard-step" id="step-niche" data-step="1">
+          <div class="module-heading">
+            <div>
+              <p class="section-label">Step 2</p>
+              <h2>Niche Architect</h2>
+              <p>Answer at least 4 questions so the app can suggest clear, natural-sounding niches.</p>
+            </div>
+            <button class="ghost-button compact-button" id="autoFillAnswersButton" type="button">Load sample answers</button>
+          </div>
+          <div class="questions-grid" id="nicheQuestions"></div>
+          <div class="action-row">
+            <div class="inline-message" id="nicheValidationMessage">Fill in at least 4 answers first.</div>
+            <button class="primary-button" id="generateNichesButton" type="button" disabled>Generate Hybrid Niches</button>
+          </div>
+          <div class="results-grid" id="nicheResults"></div>
+          <div class="step-footer">
+            <button class="ghost-button compact-button" data-go-step="0" type="button">Back</button>
+            <button class="primary-button" id="goIdeasFromNicheButton" type="button">Next Step</button>
+          </div>
+        </section>
+
+        <section class="module-card wizard-step" id="step-ideas" data-step="2">
+          <div class="module-heading">
+            <div>
+              <p class="section-label">Step 3</p>
+              <h2>Daily 3</h2>
+              <p>Generate three content ideas based on your niche, creator level, and posting pattern.</p>
+            </div>
+          </div>
+          <div class="engine-toolbar">
+            <label class="field">
+              <span>Creator level</span>
+              <select id="creatorLevel">
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Confident beginner</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Posting pattern</span>
+              <select id="postingPattern">
+                <option>Blank account</option>
+                <option>Inconsistent posting</option>
+                <option>Posting weekly</option>
+              </select>
+            </label>
+            <button class="primary-button" id="generateIdeasButton" type="button">Generate Daily 3</button>
+          </div>
+          <div class="results-grid ideas-grid" id="dailyIdeas"></div>
+          <div class="step-footer">
+            <button class="ghost-button compact-button" data-go-step="1" type="button">Back</button>
+            <button class="primary-button" id="goEditStepButton" type="button">Next Step</button>
+          </div>
+        </section>
+
+        <section class="module-card wizard-step" id="step-edit" data-step="3">
+          <div class="module-heading">
+            <div>
+              <p class="section-label">Step 4</p>
+              <h2>Edit your niche and ideas</h2>
+              <p>Refine your selected niche and update the 3 daily ideas before moving forward.</p>
+            </div>
+          </div>
+          <div class="edit-grid">
+            <label class="field">
+              <span>Selected niche</span>
+              <input id="editNicheInput" type="text" placeholder="Your selected niche">
+            </label>
+            <label class="field">
+              <span>Demand score</span>
+              <input id="editDemandScoreInput" type="number" min="1" max="10" step="0.1" placeholder="8.4">
+            </label>
+          </div>
+          <div class="editable-ideas" id="editableIdeas"></div>
+          <div class="action-row">
+            <button class="primary-button" id="saveEditChangesButton" type="button">Save Changes</button>
+          </div>
+          <div class="step-footer">
+            <button class="ghost-button compact-button" data-go-step="2" type="button">Back</button>
+            <button class="primary-button" id="goSeoStepButton" type="button">Next Step</button>
+          </div>
+        </section>
+
+        <section class="module-card wizard-step" id="step-seo" data-step="4">
+          <div class="module-heading">
+            <div>
+              <p class="section-label">Step 5</p>
+              <h2>SEO</h2>
+              <p>Generate captions, hashtags, and keyword ideas for each Daily 3 concept.</p>
+            </div>
+            <button class="primary-button compact-button" id="generateSeoButton" type="button">Generate SEO</button>
+          </div>
+          <div class="seo-output seo-grid-cards" id="seoIdeasOutput"></div>
+          <div class="step-footer">
+            <button class="ghost-button compact-button" data-go-step="3" type="button">Back</button>
+            <button class="primary-button" id="goTrackerStepButton" type="button">Next Step</button>
+          </div>
+        </section>
+
+        <section class="module-card wizard-step" id="step-tracker" data-step="5">
+          <div class="module-heading">
+            <div>
+              <p class="section-label">Step 6</p>
+              <h2>Posting Tracker</h2>
+              <p>Track the status of each of your 3 ideas and your daily account progress.</p>
+            </div>
+          </div>
+          <div class="tracker-progress-bar">
+            <div class="tracker-progress-fill" id="trackerProgressFill"></div>
+          </div>
+          <p class="tracker-progress-label" id="trackerProgressLabel">0% complete</p>
+          <div class="tracker-cards" id="trackerIdeaCards"></div>
+          <div class="module-heading tracker-heading">
+            <div>
+              <p class="section-label">Daily account numbers</p>
+              <h2>Followers, views, and posting output</h2>
+              <p>Save one row each day so you can review your account growth.</p>
+            </div>
+          </div>
+          <div class="dashboard-grid tracker-inputs">
+            <label class="field">
+              <span>Date</span>
+              <input id="dailyDateInput" type="date">
+            </label>
+            <label class="field">
+              <span>Total followers</span>
+              <input id="dailyFollowersInput" type="number" min="0" value="0">
+            </label>
+            <label class="field">
+              <span>Total views today</span>
+              <input id="dailyViewsInput" type="number" min="0" value="0">
+            </label>
+            <label class="field">
+              <span>Reach today</span>
+              <input id="dailyReachInput" type="number" min="0" value="0">
+            </label>
+            <label class="field">
+              <span>Profile visits today</span>
+              <input id="dailyProfileVisitsInput" type="number" min="0" value="0">
+            </label>
+            <label class="field">
+              <span>Reels posted today</span>
+              <input id="dailyReelsInput" type="number" min="0" value="0">
+            </label>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="saveDailyStatsButton" type="button">Save Daily Stats</button>
+          </div>
+          <div class="signal-output" id="accountTrackerOutput"></div>
+          <div class="step-footer">
+            <button class="ghost-button compact-button" data-go-step="4" type="button">Back</button>
+            <button class="primary-button" id="goRoadmapStepButton" type="button">Next Step</button>
+          </div>
+        </section>
+
+        <section class="module-card wizard-step roadmap-card" id="step-roadmap" data-step="6">
+          <div class="module-heading">
+            <div>
+              <p class="section-label">Step 7</p>
+              <h2>30-day success roadmap</h2>
+              <p>A simple plan to help you stay consistent after you finish setup.</p>
+            </div>
+          </div>
+          <div class="roadmap-grid roadmap-highlight" id="roadmapGrid"></div>
+          <div class="step-footer">
+            <button class="ghost-button compact-button" data-go-step="5" type="button">Back</button>
+            <button class="primary-button" id="startAgainButton" type="button">Start Again</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

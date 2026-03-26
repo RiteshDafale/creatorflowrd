@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+*.err
+*.db
+*.sqlite3
+project-deploy.tgz
