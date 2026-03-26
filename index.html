@@ -140,7 +140,22 @@
           <p>See who logged in, when they logged in, and remove accounts if needed.</p>
         </div>
       </div>
-      <div class="admin-output" id="adminOutput"></div>
+      <div class="admin-grid">
+        <section class="admin-section">
+          <div class="admin-section-heading">
+            <h3>Accounts</h3>
+            <p>View who created an account, their ID, and their latest login.</p>
+          </div>
+          <div class="admin-output" id="adminUsersOutput"></div>
+        </section>
+        <section class="admin-section">
+          <div class="admin-section-heading">
+            <h3>Recent login history</h3>
+            <p>Latest successful login events recorded by the backend.</p>
+          </div>
+          <div class="admin-output" id="adminLoginsOutput"></div>
+        </section>
+      </div>
     </section>
 
     <section class="step-shell module-card">

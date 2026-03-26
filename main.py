@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, EmailStr
 
 BASE_DIR = Path(__file__).parent
-DB_PATH = BASE_DIR / "creatorflow.db"
+DB_PATH = Path(os.getenv("CREATORFLOW_DB_PATH", str(BASE_DIR / "creatorflow.db")))
 STATIC_DIR = BASE_DIR
 
 app = FastAPI(title="CreatorFlowRD API")
@@ -440,9 +440,26 @@ def add_micro_win(payload: MicroWinPayload) -> dict[str, Any]:
 @app.get("/api/admin/users")
 def admin_users() -> dict[str, Any]:
     conn = db()
-    rows = conn.execute("SELECT id, name, email, last_login_at FROM users ORDER BY created_at DESC").fetchall()
+    rows = conn.execute(
+        "SELECT id, name, email, created_at, last_login_at FROM users ORDER BY created_at DESC"
+    ).fetchall()
     conn.close()
     return {"users": [dict(row) for row in rows]}
+
+
+@app.get("/api/admin/login-events")
+def admin_login_events() -> dict[str, Any]:
+    conn = db()
+    rows = conn.execute(
+        """
+        SELECT user_id, name, email, time
+        FROM login_events
+        ORDER BY time DESC, id DESC
+        LIMIT 100
+        """
+    ).fetchall()
+    conn.close()
+    return {"login_events": [dict(row) for row in rows]}
 
 
 @app.delete("/api/admin/users/{user_id}")

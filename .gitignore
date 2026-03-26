@@ -1,7 +1,6 @@
 __pycache__/
-*.py[cod]
-*.log
-*.err
-*.db
-*.sqlite3
+*.pyc
+creatorflow.db
 project-deploy.tgz
+server.log
+server.err

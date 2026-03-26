@@ -25,12 +25,28 @@ py -m uvicorn main:app --reload --port 8000
 
 Then open `http://localhost:8000`.
 
+## Deploy on Render
+
+The simplest stable deploy for this project is a single Render web service.
+
+- Frontend and backend are served together from the same FastAPI app
+- `render.yaml` configures the Render service
+- `CREATORFLOW_DB_PATH` points SQLite at a persistent disk path on Render
+
+If you use the Blueprint deploy flow in Render, it will:
+
+- install dependencies with `pip install -r requirements.txt`
+- start the app with `uvicorn main:app --host 0.0.0.0 --port $PORT`
+- mount a persistent disk at `/var/data`
+- store the SQLite file at `/var/data/creatorflow.db`
+
 ## Files
 
 - `index.html`: app shell and step-by-step dashboard
 - `styles.css`: visual design and responsive layout
 - `app.js`: frontend logic, API wiring, steps, editing, SEO, tracker, admin UI
 - `main.py`: FastAPI backend with SQLite auth and user data APIs
+- `render.yaml`: Render deployment config for a combined frontend + backend service
 - `CreatorFlowRD_PRD.md`: product requirements document
 - `CreatorFlowRD_Investor_Summary.md`: investor-facing product positioning and market analysis
 
